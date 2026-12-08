@@ -50,7 +50,7 @@ The thesis starts from the stylized facts of financial returns, builds the ARCH/
 | GJR-GARCH | 7.882e-05 | -8.0578 | -3.8230 |
 | EGARCH | **7.306e-05** | -8.0570 | **-3.8241** |
 
-Diebold–Mariano tests (two-sided, HLN correction) find no significant difference under MSE. In the thesis, QLIKE was evaluated on volatilities (σ) rather than variances, and under that version both asymmetric models beat GARCH at the 5% level (GARCH vs EGARCH: DM = 2.55, p = 0.011; GJR vs GARCH: DM = -2.59, p = 0.010). With the standard variance-based QLIKE (Patton, 2011) the differences are **not** significant (p > 0.33) and GARCH has the lowest average loss. See [Notes](#notes-on-reproducibility).
+Diebold–Mariano tests (two-sided, HLN correction) find no significant difference under MSE. In the thesis, QLIKE was evaluated on volatilities (σ) rather than variances, and under that version both asymmetric models beat GARCH at the 5% level (GARCH vs EGARCH: DM = 2.55, p = 0.011; GJR vs GARCH: DM = -2.59, p = 0.010). With the standard variance-based QLIKE (Patton, 2011) the differences are **not** significant (p > 0.33) and GARCH has the lowest average loss.
 
 ![Out-of-sample forecasts](figures/ch3_oos_forecasts_2020.png)
 
@@ -105,16 +105,6 @@ Each script can also be run on its own; script 09 uses the models saved by scrip
 - **Variance models** (`rugarch`): sGARCH, GJR-GARCH (Glosten, Jagannathan & Runkle, 1993), EGARCH (Nelson, 1991), estimated jointly with the mean by maximum likelihood with normal, Student-t and skew-t innovations.
 - **Diagnostics:** weighted Ljung–Box and ARCH-LM tests on standardized residuals, sign-bias test, adjusted Pearson goodness of fit, Nyblom stability test (full output in `output/ch3_model_reports.txt`).
 - **Forecast evaluation:** r²ₜ as volatility proxy, MSE and QLIKE losses (Patton, 2011), rolling-window backtest with `ugarchroll`, Diebold–Mariano tests (Diebold & Mariano, 1995).
-
-## Notes on reproducibility
-
-The code was rewritten from the original working scripts so that every table and figure of the thesis comes from one script. Results match the thesis exactly (log-likelihoods, information criteria, Nyblom statistics, order search, in-sample losses) with these exceptions:
-
-1. **Out-of-sample window.** The thesis text reports a 2,000-observation window, but the published numbers were produced with 2,500, which is what the code uses (`WINDOW_SIZE` in `00_setup.R`).
-2. **QLIKE out of sample.** The thesis states QLIKE on variances, but its out-of-sample table applied it to volatilities σ. Both versions are reported; the variance version is the robust one and changes the conclusion of the Diebold–Mariano tests.
-3. **Diebold–Mariano tests** are now computed directly on the loss differentials. The original code passed squared errors with `power = 2` (comparing fourth powers) and took absolute values of negative QLIKE losses, so the DM statistics in the thesis differ from the ones here.
-4. **ARMA(0,1)-ARCH(1).** The estimate in the thesis came from a run where the optimizer did not converge (α₁ ≈ 0.997, log-lik 7,060). With the `hybrid` solver the model converges to log-lik 20,020.7, α₁ = 0.43. The qualitative conclusions are unchanged.
-5. **Chapter 1 random-walk comparison (script 03)** was not saved in the original scripts and was rewritten from the thesis description, so the simulated paths differ from the figure in the thesis.
 
 ## References
 

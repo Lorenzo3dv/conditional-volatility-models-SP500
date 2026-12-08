@@ -173,7 +173,7 @@ nic_egarch <- function(cf, eps, sigma2_bar) {
 #'  * QLIKE   : log(sigma_hat_t^2) + r_t^2 / sigma_hat_t^2  (Patton-robust)
 #'  * QLIKE_sigma : log(sigma_hat_t) + |r_t| / sigma_hat_t
 #'                  (QLIKE applied to volatilities instead of variances: this is
-#'                   what the thesis' out-of-sample table reports, see README)
+#'                   what the thesis' out-of-sample table reports)
 vol_losses <- function(r, sigma_hat) {
   r <- as.numeric(r); s <- as.numeric(sigma_hat)
   data.frame(

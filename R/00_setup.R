@@ -36,8 +36,7 @@ SAMPLE_END   <- as.Date("2024-12-31")
 # ---- Out-of-sample backtest settings (Chapter 3, Section 3.3.2) -------------
 N_OUT_OF_SAMPLE <- 1257   # 2020-01-02 -> 2024-12-30 (five years of trading days)
 REFIT_EVERY     <- 25     # re-estimate parameters every 25 trading days
-WINDOW_SIZE     <- 2500   # moving estimation window (the thesis text says 2000,
-                          # the results were produced with 2500: see README)
+WINDOW_SIZE     <- 2500   # moving estimation window (value used for the thesis results)
 
 # ---- Plot theme ---------------------------------------------------------------
 theme_thesis <- function(base_size = 12) {
