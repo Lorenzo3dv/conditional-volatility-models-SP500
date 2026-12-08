@@ -1,0 +1,4 @@
+"model","excess_kurtosis","jarque_bera_p","arch_lm10_p"
+"ARCH(1)",0.74,3.34e-06,3e-25
+"ARCH(4)",11.4,0,2.66e-65
+"GARCH(1,1)",2.88,0,4.34e-39

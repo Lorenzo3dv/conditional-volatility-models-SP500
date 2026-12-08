@@ -1,0 +1,423 @@
+
+
+##### ARCH(1) #####
+
+*---------------------------------*
+*          GARCH Model Fit        *
+*---------------------------------*
+
+Conditional Variance Dynamics 	
+-----------------------------------
+GARCH Model	: sGARCH(1,0)
+Mean Model	: ARFIMA(0,0,1)
+Distribution	: norm 
+
+Optimal Parameters
+------------------------------------
+        Estimate  Std. Error  t value Pr(>|t|)
+mu      0.000517    0.000107    4.831    1e-06
+ma1    -0.184050    0.012942  -14.221    0e+00
+omega   0.000090    0.000002   40.155    0e+00
+alpha1  0.431031    0.027245   15.821    0e+00
+
+Robust Standard Errors:
+        Estimate  Std. Error  t value Pr(>|t|)
+mu      0.000517    0.000141   3.6640 0.000248
+ma1    -0.184050    0.055483  -3.3172 0.000909
+omega   0.000090    0.000006  14.3338 0.000000
+alpha1  0.431031    0.092199   4.6750 0.000003
+
+LogLikelihood : 20020.67 
+
+Information Criteria
+------------------------------------
+                    
+Akaike       -6.1344
+Bayes        -6.1303
+Shibata      -6.1344
+Hannan-Quinn -6.1330
+
+Weighted Ljung-Box Test on Standardized Residuals
+------------------------------------
+                        statistic   p-value
+Lag[1]                      54.78 1.349e-13
+Lag[2*(p+q)+(p+q)-1][2]     54.91 0.000e+00
+Lag[4*(p+q)+(p+q)-1][5]     57.14 0.000e+00
+d.o.f=1
+H0 : No serial correlation
+
+Weighted Ljung-Box Test on Standardized Squared Residuals
+------------------------------------
+                        statistic   p-value
+Lag[1]                      12.94 0.0003211
+Lag[2*(p+q)+(p+q)-1][2]    136.48 0.0000000
+Lag[4*(p+q)+(p+q)-1][5]    378.74 0.0000000
+d.o.f=1
+
+Weighted ARCH LM Tests
+------------------------------------
+            Statistic Shape Scale P-Value
+ARCH Lag[2]     246.9 0.500 2.000       0
+ARCH Lag[4]     423.8 1.397 1.611       0
+ARCH Lag[6]     545.4 2.222 1.500       0
+
+Nyblom stability test
+------------------------------------
+Joint Statistic:  6.6406
+Individual Statistics:             
+mu     1.1818
+ma1    0.3039
+omega  5.0106
+alpha1 0.5420
+
+Asymptotic Critical Values (10% 5% 1%)
+Joint Statistic:     	 1.07 1.24 1.6
+Individual Statistic:	 0.35 0.47 0.75
+
+Sign Bias Test
+------------------------------------
+                   t-value     prob sig
+Sign Bias           2.4696 0.013551  **
+Negative Sign Bias  0.1278 0.898312    
+Positive Sign Bias  0.6467 0.517848    
+Joint Effect       13.9738 0.002941 ***
+
+
+Adjusted Pearson Goodness-of-Fit Test:
+------------------------------------
+  group statistic p-value(g-1)
+1    20     639.8   1.971e-123
+2    30     671.6   8.140e-123
+3    40     707.1   1.504e-123
+4    50     723.2   9.914e-121
+
+
+Elapsed time : 2.642385 
+
+
+
+##### sGARCH #####
+
+*---------------------------------*
+*          GARCH Model Fit        *
+*---------------------------------*
+
+Conditional Variance Dynamics 	
+-----------------------------------
+GARCH Model	: sGARCH(1,1)
+Mean Model	: ARFIMA(1,0,1)
+Distribution	: std 
+
+Optimal Parameters
+------------------------------------
+        Estimate  Std. Error   t value Pr(>|t|)
+mu      0.000800    0.000066  12.13187 0.000000
+ar1     0.790859    0.066427  11.90575 0.000000
+ma1    -0.838533    0.059448 -14.10532 0.000000
+omega   0.000001    0.000002   0.65524 0.512316
+alpha1  0.115352    0.034041   3.38862 0.000702
+beta1   0.881708    0.030820  28.60816 0.000000
+shape   6.364526    0.524069  12.14444 0.000000
+
+Robust Standard Errors:
+        Estimate  Std. Error   t value Pr(>|t|)
+mu      0.000800    0.000380   2.10478 0.035310
+ar1     0.790859    0.075164  10.52184 0.000000
+ma1    -0.838533    0.068597 -12.22403 0.000000
+omega   0.000001    0.000023   0.05575 0.955541
+alpha1  0.115352    0.412408   0.27970 0.779705
+beta1   0.881708    0.371488   2.37345 0.017623
+shape   6.364526    8.502143   0.74858 0.454111
+
+LogLikelihood : 21176.95 
+
+Information Criteria
+------------------------------------
+                    
+Akaike       -6.4879
+Bayes        -6.4806
+Shibata      -6.4879
+Hannan-Quinn -6.4854
+
+Weighted Ljung-Box Test on Standardized Residuals
+------------------------------------
+                        statistic p-value
+Lag[1]                     0.4173  0.5183
+Lag[2*(p+q)+(p+q)-1][5]    3.9310  0.0791
+Lag[4*(p+q)+(p+q)-1][9]    6.1172  0.2379
+d.o.f=2
+H0 : No serial correlation
+
+Weighted Ljung-Box Test on Standardized Squared Residuals
+------------------------------------
+                        statistic p-value
+Lag[1]                     0.4915  0.4833
+Lag[2*(p+q)+(p+q)-1][5]    4.1061  0.2411
+Lag[4*(p+q)+(p+q)-1][9]    5.6578  0.3395
+d.o.f=2
+
+Weighted ARCH LM Tests
+------------------------------------
+            Statistic Shape Scale P-Value
+ARCH Lag[3]     0.024 0.500 2.000  0.8769
+ARCH Lag[5]     1.655 1.440 1.667  0.5526
+ARCH Lag[7]     2.464 2.315 1.543  0.6198
+
+Nyblom stability test
+------------------------------------
+Joint Statistic:  227.1986
+Individual Statistics:               
+mu      0.86521
+ar1     0.05910
+ma1     0.05567
+omega  45.57542
+alpha1  0.68714
+beta1   1.42320
+shape   1.52458
+
+Asymptotic Critical Values (10% 5% 1%)
+Joint Statistic:     	 1.69 1.9 2.35
+Individual Statistic:	 0.35 0.47 0.75
+
+Sign Bias Test
+------------------------------------
+                   t-value      prob sig
+Sign Bias            3.685 2.308e-04 ***
+Negative Sign Bias   1.442 1.493e-01    
+Positive Sign Bias   2.926 3.446e-03 ***
+Joint Effect        46.410 4.639e-10 ***
+
+
+Adjusted Pearson Goodness-of-Fit Test:
+------------------------------------
+  group statistic p-value(g-1)
+1    20     132.1    5.928e-19
+2    30     146.9    1.032e-17
+3    40     181.3    3.082e-20
+4    50     188.8    2.730e-18
+
+
+Elapsed time : 1.721827 
+
+
+
+##### GJR-GARCH #####
+
+*---------------------------------*
+*          GARCH Model Fit        *
+*---------------------------------*
+
+Conditional Variance Dynamics 	
+-----------------------------------
+GARCH Model	: gjrGARCH(1,1)
+Mean Model	: ARFIMA(1,0,1)
+Distribution	: sstd 
+
+Optimal Parameters
+------------------------------------
+        Estimate  Std. Error   t value Pr(>|t|)
+mu      0.000353    0.000086  4.115345 0.000039
+ar1     0.590079    0.105748  5.580062 0.000000
+ma1    -0.649497    0.100542 -6.459977 0.000000
+omega   0.000002    0.000001  2.170664 0.029957
+alpha1  0.000003    0.007868  0.000378 0.999698
+beta1   0.897599    0.010549 85.088987 0.000000
+gamma1  0.174431    0.021004  8.304593 0.000000
+skew    0.850671    0.015589 54.567137 0.000000
+shape   7.867823    0.763242 10.308426 0.000000
+
+Robust Standard Errors:
+        Estimate  Std. Error   t value Pr(>|t|)
+mu      0.000353    0.000106  3.315659 0.000914
+ar1     0.590079    0.117371  5.027471 0.000000
+ma1    -0.649497    0.120588 -5.386093 0.000000
+omega   0.000002    0.000004  0.373712 0.708619
+alpha1  0.000003    0.008620  0.000345 0.999724
+beta1   0.897599    0.045223 19.848269 0.000000
+gamma1  0.174431    0.088807  1.964162 0.049511
+skew    0.850671    0.025045 33.966206 0.000000
+shape   7.867823    1.436580  5.476771 0.000000
+
+LogLikelihood : 21317.99 
+
+Information Criteria
+------------------------------------
+                    
+Akaike       -6.5305
+Bayes        -6.5211
+Shibata      -6.5305
+Hannan-Quinn -6.5273
+
+Weighted Ljung-Box Test on Standardized Residuals
+------------------------------------
+                        statistic  p-value
+Lag[1]                      2.347 0.125503
+Lag[2*(p+q)+(p+q)-1][5]     4.794 0.006593
+Lag[4*(p+q)+(p+q)-1][9]     7.281 0.103308
+d.o.f=2
+H0 : No serial correlation
+
+Weighted Ljung-Box Test on Standardized Squared Residuals
+------------------------------------
+                        statistic p-value
+Lag[1]                      1.112  0.2916
+Lag[2*(p+q)+(p+q)-1][5]     1.804  0.6653
+Lag[4*(p+q)+(p+q)-1][9]     2.692  0.8086
+d.o.f=2
+
+Weighted ARCH LM Tests
+------------------------------------
+            Statistic Shape Scale P-Value
+ARCH Lag[3]    0.6084 0.500 2.000  0.4354
+ARCH Lag[5]    1.1980 1.440 1.667  0.6752
+ARCH Lag[7]    1.8562 2.315 1.543  0.7477
+
+Nyblom stability test
+------------------------------------
+Joint Statistic:  123.0979
+Individual Statistics:              
+mu      0.3711
+ar1     0.1577
+ma1     0.1501
+omega  29.4741
+alpha1  0.6689
+beta1   1.2096
+gamma1  0.6800
+skew    1.1400
+shape   1.5266
+
+Asymptotic Critical Values (10% 5% 1%)
+Joint Statistic:     	 2.1 2.32 2.82
+Individual Statistic:	 0.35 0.47 0.75
+
+Sign Bias Test
+------------------------------------
+                   t-value      prob sig
+Sign Bias            4.307 1.677e-05 ***
+Negative Sign Bias   3.528 4.223e-04 ***
+Positive Sign Bias   1.782 7.482e-02   *
+Joint Effect        37.739 3.210e-08 ***
+
+
+Adjusted Pearson Goodness-of-Fit Test:
+------------------------------------
+  group statistic p-value(g-1)
+1    20     45.18    0.0006467
+2    30     58.61    0.0009170
+3    40     68.92    0.0021899
+4    50     88.71    0.0004445
+
+
+Elapsed time : 5.213694 
+
+
+
+##### EGARCH #####
+
+*---------------------------------*
+*          GARCH Model Fit        *
+*---------------------------------*
+
+Conditional Variance Dynamics 	
+-----------------------------------
+GARCH Model	: eGARCH(1,1)
+Mean Model	: ARFIMA(1,0,1)
+Distribution	: sstd 
+
+Optimal Parameters
+------------------------------------
+        Estimate  Std. Error   t value Pr(>|t|)
+mu      0.000315    0.000086    3.6495 0.000263
+ar1     0.452530    0.079422    5.6978 0.000000
+ma1    -0.508102    0.076635   -6.6301 0.000000
+omega  -0.204420    0.004521  -45.2122 0.000000
+alpha1 -0.145635    0.008559  -17.0161 0.000000
+beta1   0.978207    0.000470 2079.9086 0.000000
+gamma1  0.141800    0.012501   11.3428 0.000000
+skew    0.850885    0.015240   55.8337 0.000000
+shape   7.805383    0.772041   10.1101 0.000000
+
+Robust Standard Errors:
+        Estimate  Std. Error   t value Pr(>|t|)
+mu      0.000315    0.000101    3.1093 0.001875
+ar1     0.452530    0.038791   11.6659 0.000000
+ma1    -0.508102    0.036294  -13.9994 0.000000
+omega  -0.204420    0.003685  -55.4686 0.000000
+alpha1 -0.145635    0.010561  -13.7899 0.000000
+beta1   0.978207    0.000397 2462.0082 0.000000
+gamma1  0.141800    0.017521    8.0933 0.000000
+skew    0.850885    0.015471   54.9970 0.000000
+shape   7.805383    0.942221    8.2840 0.000000
+
+LogLikelihood : 21338.23 
+
+Information Criteria
+------------------------------------
+                    
+Akaike       -6.5367
+Bayes        -6.5273
+Shibata      -6.5367
+Hannan-Quinn -6.5335
+
+Weighted Ljung-Box Test on Standardized Residuals
+------------------------------------
+                        statistic p-value
+Lag[1]                      0.700  0.4028
+Lag[2*(p+q)+(p+q)-1][5]     2.012  0.9559
+Lag[4*(p+q)+(p+q)-1][9]     5.460  0.3549
+d.o.f=2
+H0 : No serial correlation
+
+Weighted Ljung-Box Test on Standardized Squared Residuals
+------------------------------------
+                        statistic p-value
+Lag[1]                     0.3692  0.5435
+Lag[2*(p+q)+(p+q)-1][5]    3.8515  0.2732
+Lag[4*(p+q)+(p+q)-1][9]    5.4133  0.3713
+d.o.f=2
+
+Weighted ARCH LM Tests
+------------------------------------
+            Statistic Shape Scale P-Value
+ARCH Lag[3]  0.003176 0.500 2.000  0.9551
+ARCH Lag[5]  3.637991 1.440 1.667  0.2097
+ARCH Lag[7]  4.013319 2.315 1.543  0.3446
+
+Nyblom stability test
+------------------------------------
+Joint Statistic:  4.7725
+Individual Statistics:             
+mu     0.5247
+ar1    0.2122
+ma1    0.2058
+omega  0.3376
+alpha1 0.1307
+beta1  0.3065
+gamma1 0.8332
+skew   1.0719
+shape  0.8697
+
+Asymptotic Critical Values (10% 5% 1%)
+Joint Statistic:     	 2.1 2.32 2.82
+Individual Statistic:	 0.35 0.47 0.75
+
+Sign Bias Test
+------------------------------------
+                   t-value      prob sig
+Sign Bias            2.987 0.0028271 ***
+Negative Sign Bias   2.600 0.0093428 ***
+Positive Sign Bias   1.401 0.1613861    
+Joint Effect        19.427 0.0002231 ***
+
+
+Adjusted Pearson Goodness-of-Fit Test:
+------------------------------------
+  group statistic p-value(g-1)
+1    20     39.85     0.003427
+2    30     50.65     0.007685
+3    40     67.65     0.002986
+4    50     73.28     0.013897
+
+
+Elapsed time : 4.285032 
+
