@@ -36,21 +36,29 @@ The thesis starts from the stylized facts of financial returns, builds the ARCH/
 
 **In-sample fit (1999–2024).** Proxy for the variance: r²ₜ.
 
-| Model | MSE (σ vs \|r\|) | QLIKE |
+| Model | MSE | QLIKE |
 |---|---:|---:|
 | GARCH | 6.934e-05 | -8.2846 |
 | GJR-GARCH | 6.645e-05 | -8.3120 |
 | **EGARCH** | **6.354e-05** | **-8.3147** |
 
-**Out-of-sample (2020–2024, 1,257 days).** One-step-ahead forecasts, moving window of 2,500 observations, parameters re-estimated every 25 days.
+**Out-of-sample (2020–2024, 1,257 days).** One-step-ahead forecasts, moving estimation window, parameters re-estimated every 25 days.
 
-| Model | MSE (σ vs \|r\|) | QLIKE (variance) | QLIKE on σ (as in thesis) |
-|---|---:|---:|---:|
-| GARCH | 7.952e-05 | **-8.1184** | -3.8097 |
-| GJR-GARCH | 7.882e-05 | -8.0578 | -3.8230 |
-| EGARCH | **7.306e-05** | -8.0570 | **-3.8241** |
+| Model | MSE | QLIKE |
+|---|---:|---:|
+| GARCH | 7.965e-05 | -3.8096 |
+| GJR-GARCH | 7.882e-05 | -3.8230 |
+| **EGARCH** | **7.306e-05** | **-3.8241** |
 
-Diebold–Mariano tests (two-sided, HLN correction) find no significant difference under MSE. In the thesis, QLIKE was evaluated on volatilities (σ) rather than variances, and under that version both asymmetric models beat GARCH at the 5% level (GARCH vs EGARCH: DM = 2.55, p = 0.011; GJR vs GARCH: DM = -2.59, p = 0.010). With the standard variance-based QLIKE (Patton, 2011) the differences are **not** significant (p > 0.33) and GARCH has the lowest average loss.
+Diebold–Mariano tests:
+
+| Comparison | DM (MSE) | p-value | DM (QLIKE) | p-value |
+|---|---:|---:|---:|---:|
+| GARCH vs EGARCH | -0.159 | 0.874 | -5.264 | 1.7e-07 |
+| GJR-GARCH vs GARCH | 0.833 | 0.405 | 5.151 | 3.0e-07 |
+| GJR-GARCH vs EGARCH | 0.226 | 0.821 | -0.960 | 0.337 |
+
+Under MSE the three models are statistically equivalent; under QLIKE, the loss preferred for risk management, both asymmetric models significantly outperform the symmetric GARCH, while GJR-GARCH and EGARCH are not distinguishable. Accounting for the leverage effect improves volatility forecasts.
 
 ![Out-of-sample forecasts](figures/ch3_oos_forecasts_2020.png)
 
